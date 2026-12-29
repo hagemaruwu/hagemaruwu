@@ -110,10 +110,10 @@ fun_fact: "Every pixel has a purpose, and every line of code tells a story."
 
 ### 🔒 [SecureNotify – Reliable UDP Notification Engine](https://github.com/hagemaruwu/securenotify)
 *Python, TCP/UDP Sockets, TLS 1.3, Distributed Systems*
-* Designed a hybrid pub/sub engine using TLS 1.3 for secure subscription handshakes and a custom UDP data plane for ultra-fast message broadcasts.
-* Engineered application-layer reliability over UDP with a 10-byte binary header (sequence, type, CRC16), tracking unacknowledged packets via a priority min-heap retry queue.
-* Handled high-load concurrency by re-architecting the UDP listener to treat any incoming valid packet as proof-of-life, eliminating false-eviction bugs under stress.
-* Achieved a peak throughput of ~2,380 deliveries/sec (30 concurrent clients, 5.6ms latency) over loopback before hitting OS UDP receive buffer limits.
+* Designed a hybrid pub/sub engine using TLS 1.3 for subscription handshakes and a custom UDP data plane for broadcast delivery.
+* Engineered application-layer reliability over UDP with a 9-byte binary header (seq, type, length, 16-bit checksum), per-client ACK tracking, duplicate suppression, and up to 3 retries.
+* Fixed two load-testing bugs under 30 concurrent clients: treating any valid incoming UDP packet as proof-of-life to stop false timeout evictions, and queuing dropped broadcasts in `unacked` before sending so retries recover lost packets.
+* Achieved 100% / 99.99% / 99.13% delivery across 30 clients (1,000 broadcasts each) at 0% / 10% / 30% simulated loss, reaching ~9,000 deliveries/sec and 1.16 ms mean latency at 0% loss.
 
 ### 🏆 [CodeChef PESUECC Chapter Portal](https://github.com/hagemaruwu/CodeChef-PESUECC-Chapter)
 *Next.js, React, TypeScript, Cloudflare Pages/D1, GitHub Actions*
